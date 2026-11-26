@@ -30,7 +30,12 @@ export default function ContactForm() {
         <label><span>Email <b className="req" aria-hidden="true">*</b></span><input name="email" type="email" required maxLength={200} placeholder="you@example.com" /></label>
       </div>
       <label><span>Phone <b className="req" aria-hidden="true">*</b></span><input name="phone" type="tel" required maxLength={20} pattern="\+?(?:[ \-\(\)]*[0-9]){7,15}[ \-\(\)]*" title="Enter a valid phone number" placeholder="01XXXXXXXXX" autoComplete="tel" /></label>
-      <label><span>Subject <b className="req" aria-hidden="true">*</b></span><input name="subject" required maxLength={200} placeholder="What is this about?" /></label>
+      <label><span>Subject <b className="req" aria-hidden="true">*</b></span><select name="subject" required defaultValue="">
+          <option value="" disabled>Select a subject</option>
+          <option>Web Development</option>
+          <option>Software Development</option>
+          <option>App Development</option>
+        </select></label>
       <label><span>Message <b className="req" aria-hidden="true">*</b></span><textarea name="message" rows={5} required maxLength={5000} placeholder="Tell me about your project..." /></label>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="btn primary" type="submit" disabled={status.sending}>{status.sending ? 'Sending...' : 'Send Message'}</button>
