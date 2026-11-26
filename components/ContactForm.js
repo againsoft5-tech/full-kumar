@@ -1,0 +1,40 @@
+'use client';
+import { useState } from 'react';
+
+export default function ContactForm() {
+  const [status, setStatus] = useState({ sending: false, text: '' });
+
+  const send = async e => {
+    e.preventDefault();
+    const form = e.target;
+    setStatus({ sending: true, text: '' });
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error);
+      form.reset();
+      setStatus({ sending: false, text: 'Thank you. Your message has been sent.' });
+    } catch (error) {
+      setStatus({ sending: false, text: error.message || 'The message could not be sent.' });
+    }
+  };
+
+  return (
+    <form className="card" onSubmit={send}>
+      <div className="row">
+        <label><span>Name <b className="req" aria-hidden="true">*</b></span><input name="name" required maxLength={100} placeholder="Your name" /></label>
+        <label><span>Email <b className="req" aria-hidden="true">*</b></span><input name="email" type="email" required maxLength={200} placeholder="you@example.com" /></label>
+      </div>
+      <label><span>Phone <b className="req" aria-hidden="true">*</b></span><input name="phone" type="tel" required maxLength={20} pattern="\+?(?:[ \-\(\)]*[0-9]){7,15}[ \-\(\)]*" title="Enter a valid phone number" placeholder="01XXXXXXXXX" autoComplete="tel" /></label>
+      <label><span>Subject <b className="req" aria-hidden="true">*</b></span><input name="subject" required maxLength={200} placeholder="What is this about?" /></label>
+      <label><span>Message <b className="req" aria-hidden="true">*</b></span><textarea name="message" rows={5} required maxLength={5000} placeholder="Tell me about your project..." /></label>
+      <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <button className="btn primary" type="submit" disabled={status.sending}>{status.sending ? 'Sending...' : 'Send Message'}</button>
+      <p className="muted tiny" role="status">{status.text}</p>
+    </form>
+  );
+}
