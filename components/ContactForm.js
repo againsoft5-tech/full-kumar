@@ -1,8 +1,12 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import Icon from './Icon';
 
 export default function ContactForm() {
   const [status, setStatus] = useState({ sending: false, text: '' });
+
+  const popup = useRef(null);
+  const [sentBy, setSentBy] = useState('');
 
   const send = async e => {
     e.preventDefault();
@@ -16,14 +20,17 @@ export default function ContactForm() {
       });
       const result = await res.json();
       if (!res.ok) throw new Error(result.error);
+      setSentBy(new FormData(form).get('name').trim());
       form.reset();
-      setStatus({ sending: false, text: 'Thank you. Your message has been sent.' });
+      setStatus({ sending: false, text: '' });
+      popup.current.showModal();
     } catch (error) {
       setStatus({ sending: false, text: error.message || 'The message could not be sent.' });
     }
   };
 
   return (
+    <>
     <form className="card" onSubmit={send}>
       <div className="row">
         <label><span>Name <b className="req" aria-hidden="true">*</b></span><input name="name" required maxLength={100} placeholder="Your name" /></label>
@@ -41,5 +48,15 @@ export default function ContactForm() {
       <button className="btn primary" type="submit" disabled={status.sending}>{status.sending ? 'Sending...' : 'Send Message'}</button>
       <p className="muted tiny" role="status">{status.text}</p>
     </form>
+    {/* clicking outside the box closes it too; Escape works by default */}
+    <dialog ref={popup} className="popup" aria-labelledby="popup-title" onClick={e => { if (e.target === popup.current) popup.current.close(); }}>
+      <div className="popup-box">
+        <span className="popup-icon"><Icon name="check" size={32} /></span>
+        <h3 id="popup-title">Thank you{sentBy ? `, ${sentBy}` : ''}!</h3>
+        <p className="muted">Your message has been sent. I will contact you soon.</p>
+        <button className="btn primary" type="button" onClick={() => popup.current.close()}>OK</button>
+      </div>
+    </dialog>
+    </>
   );
 }

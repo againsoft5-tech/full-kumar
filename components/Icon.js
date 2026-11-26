@@ -9,6 +9,7 @@ const paths = {
   cap: <><path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12.5V17c3 2.500 9 2.500 12 0v-4.500M22 10v6" /></>,
   briefcase: <><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></>,
   layers: <><path d="m12 2 10 5-10 5L2 7l10-5Z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></>,
+  check: <path d="M20 6 9 17l-5-5" />,
   theme: <><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   close: <path d="M18 6 6 18M6 6l12 12" />,

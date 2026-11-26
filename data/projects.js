@@ -1,7 +1,7 @@
 // Add a project: one line here, and its logo in public/assets/logos/.
 export const projects = [
   { name: "TV Hut", type: 'oc', logo: 'tvhut.png', url: 'https://www.tvhut.com.bd/' },
-  { name: "Tech Valley Distributions Ltd.", type: 'oc', logo: 'tech-valley.png' },
+  { name: "Tech Valley Distributions Ltd.", type: 'oc', logo: 'tech-valley.png', url: 'https://techvalley.bd/' },
   { name: "Onix Computers System", type: 'oc', logo: 'onix.png', url: 'https://www.onixbd.com/' },
   { name: "Sys Computers Ltd.", type: 'oc', logo: 'sys-computers.png', url: 'https://www.syscomputersltd.com/' },
   { name: "Speed", type: 'oc', logo: 'speed.png', url: 'https://www.speedtech.com.bd/' },
